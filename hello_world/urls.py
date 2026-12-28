@@ -19,13 +19,18 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-
+from expenses import views
 from hello_world.core import views as core_views
 
 urlpatterns = [
-    path("", core_views.index),
+    # path("", core_views.index),
     path("admin/", admin.site.urls),
     path("__reload__/", include("django_browser_reload.urls")),
+    path('',views.dashboard,name='dashboard'),
+    path('add/',views.add_expense,name='add'),
+    path('delete/<int:id>/',views.delete_expense,name='delete'),
+    path('edit/<int:id>/',views.edit_expense,name='edit'),
+
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

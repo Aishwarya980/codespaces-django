@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{font-family:Arial; background: #f5f5f5; padding:20px;}
+        .box{background: white; padding:20px; border-radius: 12px; max-width: 650px;
+        margin:auto;}
+        a.add{background: #00b894; color:white; padding:8px 15px; text-decoration:none;
+        border-radius: 8px;}
+        table{width:100%; border-collapse: collapse; margin-top: 15px;}
+        th{background:#2d3436; color:white; padding:10px; text-align:left;}
+        td{padding:10px; border-bottom: 1px solid #eee;}
+
+        .edit{background:#0984e3; color:white; padding: 5px 10px; text-decoration:none;border-radius:6px; font-size:13px}
+        .del{background:#d63031; color:white; padding: 5px 10px;text-decoration:none;border-radius:6px; font-size:13px}
+    </style>
+</head>
+<body>
+    <div class="box">
+        {% if messages %}
+            {% for message in messages %}
+                <p id="msg-box" style="background: #00b894; color:white; padding:10px; border-radius: 8px; text-align: center;"> ✅ {{message}}</p>
+            {% endfor %}
+        {% endif  %}
+    <h2>Total expense: ₹.{{ total }}</h2>
+    <a class="add"  href="/add/"> + Add expense</a>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td><b>{{e.title}}</b></td>
+            <td>rs. {{e.amount}}</td>
+            <td>{{e.category}}</td>
+            <td>
+                <a class='edit' href="/edit/{{e.id}}/">✏️ Edit</a>
+                <a class='del' href="/delete/{{e.id}}/">🗑 Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align: center;">not added yet</td></tr>
+        {% endfor %}
+
+    </table>
+    <script>
+        setTimeout(function(){
+            var msg=document.getElementById('msg-box');
+            if(msg){
+                msg.style.display='none';
+            }
+        },30000)
+    </script>
+    </div>
+</body>
+</html>
